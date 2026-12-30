@@ -1,0 +1,20 @@
+<launch>
+  <arg name="sensor" default="lidar" doc="lidar | depth, used only to choose the default policy"/>
+  <arg name="policy" default="$(eval arg('sensor') + '_perf')" doc="lidar_perf | lidar_compact | depth_perf | depth_compact"/>
+  <arg name="map_type" default="rooms" doc="rooms | office | pillar_hall | maze3d | cave"/>
+  <arg name="seed" default="100000"/>
+  <arg name="rotation_quarters" default="0" doc="Counterclockwise quarter turns, 0 through 3"/>
+  <arg name="realtime_scale" default="1.0" doc="Wall-clock speed multiplier, 0 for unlimited"/>
+  <arg name="show_truth_ghost" default="true"/>
+  <arg name="rviz" default="true"/>
+  <include file="$(find hl_exploration)/launch/run_exploration.launch">
+    <arg name="sensor" value="$(arg sensor)"/>
+    <arg name="policy" value="$(arg policy)"/>
+    <arg name="map_family" value="$(arg map_type)"/>
+    <arg name="map_seed" value="$(arg seed)"/>
+    <arg name="rotation_quarters" value="$(arg rotation_quarters)"/>
+    <arg name="sim_speed" value="$(arg realtime_scale)"/>
+    <arg name="show_truth_ghost" value="$(arg show_truth_ghost)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+</launch>

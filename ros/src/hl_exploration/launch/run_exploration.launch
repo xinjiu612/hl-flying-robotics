@@ -1,0 +1,30 @@
+<launch>
+  <arg name="sensor" default="lidar" doc="lidar | depth, used only to choose the default policy"/>
+  <arg name="policy" default="$(eval arg('sensor') + '_perf')" doc="lidar_perf | lidar_compact | depth_perf | depth_compact"/>
+  <arg name="map_family" default="rooms" doc="rooms | office | pillar_hall | maze3d | cave"/>
+  <arg name="map_seed" default="100000"/>
+  <arg name="rotation_quarters" default="0" doc="Counterclockwise quarter turns, 0 through 3"/>
+  <arg name="sim_speed" default="1.0" doc="Wall-clock speed multiplier, 0 for unlimited"/>
+  <arg name="show_truth_ghost" default="true"/>
+  <arg name="rviz" default="true"/>
+  <node pkg="hl_exploration" type="hl_exploration_node" name="hl_exploration" required="true" output="screen">
+    <param name="policy" type="str" value="$(arg policy)"/>
+    <param name="map_type" type="str" value="$(arg map_family)"/>
+    <param name="seed" type="str" value="$(arg map_seed)"/>
+    <param name="rotation_quarters" type="int" value="$(arg rotation_quarters)"/>
+    <param name="realtime_scale" type="double" value="$(arg sim_speed)"/>
+    <param name="show_truth_ghost" type="bool" value="$(arg show_truth_ghost)"/>
+  </node>
+  <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+    <remap from="~odom" to="/hl_exploration/odom"/>
+    <param name="color/r" value="1.0"/>
+    <param name="color/g" value="0.74"/>
+    <param name="color/b" value="0.09"/>
+    <param name="robot_scale" value="2.2"/>
+    <param name="tf45" value="false"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" name="hl_rviz" type="rviz" output="screen"
+        args="-d $(find hl_exploration)/config/hl_exploration.rviz">
+    <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+  </node>
+</launch>

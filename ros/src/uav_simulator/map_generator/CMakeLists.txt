@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.10)
+project(map_generator)
+find_package(catkin REQUIRED)
+find_package(Eigen3 REQUIRED)
+catkin_package(INCLUDE_DIRS include)

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>pose_utils</name>
+  <version>2.0.0</version>
+  <description>pose_utils for the standalone HL / EGO interactive simulator</description>
+  <maintainer email="maintainer@example.org">HL maintainers</maintainer>
+  <license>BSD</license>
+  <author>Shaojie Shen</author>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>libarmadillo-dev</depend>
+</package>

@@ -1,0 +1,84 @@
+<launch>
+  <arg name="policy" default="lidar_perf"/>
+  <arg name="v_max" default="4.0"/>
+  <arg name="a_max" default="5.0"/>
+  <arg name="goal_z" default="2.0"/>
+  <arg name="goal_tolerance" default="0.5"/>
+  <arg name="sensing_radius" default="7.0"/>
+  <arg name="map_size" default="[40,40,8]"/>
+  <arg name="map_type" default="forest" doc="open | forest | pillars | walls | perlin | maze"/>
+  <arg name="density" default="1.0"/>
+  <arg name="seed" default="42"/>
+  <arg name="start_pos" default="[0,0,2]"/>
+  <arg name="dynamic_obstacles" default="false"/>
+  <arg name="dynamic_shape" default="cylinders" doc="cylinders | spheres"/>
+  <arg name="num_dynamic" default="10"/>
+  <arg name="dyn_speed" default="1.5"/>
+  <arg name="rviz" default="true"/>
+
+  <node pkg="hl_sim_env" type="hl_sim_world" name="hl_sim_world" output="screen" required="true">
+    <param name="dynamic_obstacles" type="bool" value="$(arg dynamic_obstacles)"/>
+    <param name="dynamic_shape" type="str" value="$(arg dynamic_shape)"/>
+    <param name="num_dynamic" type="int" value="$(arg num_dynamic)"/>
+    <param name="dyn_speed" type="double" value="$(arg dyn_speed)"/>
+    <env name="OMP_WAIT_POLICY" value="PASSIVE"/>
+    <param name="map_type" value="$(arg map_type)"/>
+    <param name="density" type="double" value="$(arg density)"/>
+    <param name="seed" type="int" value="$(arg seed)"/>
+    <param name="sensing_radius" type="double" value="$(arg sensing_radius)"/>
+    <rosparam param="map_size" subst_value="true">$(arg map_size)</rosparam>
+    <rosparam param="start_pos" subst_value="true">$(arg start_pos)</rosparam>
+  </node>
+
+  <node pkg="so3_quadrotor_simulator" type="quadrotor_simulator_so3" name="quadrotor_simulator_so3" required="true">
+    <param name="rate/simulation" value="500.0"/>
+    <param name="rate/odom" value="200.0"/>
+    <param name="simulator/init_state_x" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[0])"/>
+    <param name="simulator/init_state_y" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[1])"/>
+    <param name="simulator/init_state_z" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[2])"/>
+    <remap from="~odom" to="/odom_world"/>
+    <remap from="~cmd" to="/so3_cmd"/>
+    <remap from="~force_disturbance" to="/force_disturbance"/>
+    <remap from="~moment_disturbance" to="/moment_disturbance"/>
+  </node>
+
+  <node pkg="nodelet" type="nodelet" args="standalone so3_control/SO3ControlNodelet" name="so3_control" required="true" output="screen">
+    <param name="so3_control/init_state_x" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[0])"/>
+    <param name="so3_control/init_state_y" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[1])"/>
+    <param name="so3_control/init_state_z" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[2])"/>
+    <remap from="~odom" to="/odom_world"/>
+    <remap from="~position_cmd" to="/planning/pos_cmd"/>
+    <remap from="~motors" to="/motors"/>
+    <remap from="~corrections" to="/corrections"/>
+    <remap from="~so3_cmd" to="/so3_cmd"/>
+    <remap from="~imu" to="/quadrotor_simulator_so3/imu"/>
+    <rosparam file="$(find so3_control)/config/gains_hummingbird.yaml"/>
+    <rosparam file="$(find so3_control)/config/corrections_hummingbird.yaml"/>
+    <param name="mass" value="0.98"/>
+    <param name="use_external_yaw" value="false"/>
+    <param name="gains/rot/z" value="1.0"/>
+    <param name="gains/ang/z" value="0.1"/>
+  </node>
+
+  <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+    <remap from="~odom" to="/odom_world"/>
+    <param name="color/r" value="1.0"/>
+    <param name="color/g" value="0.74"/>
+    <param name="color/b" value="0.09"/>
+    <param name="robot_scale" value="2.2"/>
+    <param name="tf45" value="true"/>
+  </node>
+
+  <include file="$(find hl_planner)/launch/hl_planner_real.launch">
+    <arg name="policy" value="$(arg policy)"/>
+    <arg name="v_max" value="$(arg v_max)"/>
+    <arg name="a_max" value="$(arg a_max)"/>
+    <arg name="goal_z" value="$(arg goal_z)"/>
+    <arg name="goal_tolerance" value="$(arg goal_tolerance)"/>
+    <arg name="sensing_radius" value="$(arg sensing_radius)"/>
+    <arg name="map_size" value="$(arg map_size)"/>
+    <arg name="dynamic_obstacles" value="$(arg dynamic_obstacles)"/>
+    <arg name="check_sim_goal" value="true"/>
+  </include>
+  <include if="$(arg rviz)" file="$(find hl_planner)/launch/rviz.launch"/>
+</launch>

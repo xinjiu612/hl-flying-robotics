@@ -1,0 +1,34 @@
+<launch>
+  <arg name="policy" default="lidar_perf"/>
+  <arg name="v_max" default="4.0"/>
+  <arg name="a_max" default="5.0"/>
+  <arg name="goal_z" default="2.0"/>
+  <arg name="goal_tolerance" default="0.5"/>
+  <arg name="sensing_radius" default="7.0"/>
+  <arg name="map_size" default="[40,40,8]"/>
+  <arg name="odom" default="/odom_world"/>
+  <arg name="lidar" default="/hl_sim/lidar_cloud"/>
+  <arg name="depth" default="/hl_sim/depth_image"/>
+  <arg name="goal" default="/move_base_simple/goal"/>
+  <arg name="command" default="/planning/pos_cmd"/>
+  <arg name="clearance" default="/hl_sim/min_clearance"/>
+  <arg name="check_sim_goal" default="false"/>
+  <arg name="dynamic_obstacles" default="false"/>
+  <node pkg="hl_planner" type="hl_planner_node" name="hl_planner" required="true" output="screen">
+    <param name="dynamic_obstacles" type="bool" value="$(arg dynamic_obstacles)"/>
+    <param name="policy" value="$(arg policy)" type="str"/>
+    <param name="v_max" value="$(arg v_max)" type="double"/>
+    <param name="a_max" value="$(arg a_max)" type="double"/>
+    <param name="goal_z" value="$(arg goal_z)" type="double"/>
+    <param name="goal_tolerance" value="$(arg goal_tolerance)" type="double"/>
+    <param name="sensing_radius" value="$(arg sensing_radius)" type="double"/>
+    <param name="check_sim_goal" value="$(arg check_sim_goal)"/>
+    <rosparam param="map_size" subst_value="true">$(arg map_size)</rosparam>
+    <remap from="/odom_world" to="$(arg odom)"/>
+    <remap from="/hl_sim/lidar_cloud" to="$(arg lidar)"/>
+    <remap from="/hl_sim/depth_image" to="$(arg depth)"/>
+    <remap from="/move_base_simple/goal" to="$(arg goal)"/>
+    <remap from="/planning/pos_cmd" to="$(arg command)"/>
+    <remap from="/hl_sim/min_clearance" to="$(arg clearance)"/>
+  </node>
+</launch>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>map_generator</name>
+  <version>2.0.0</version>
+  <description>map_generator for the standalone HL / EGO interactive simulator</description>
+  <maintainer email="maintainer@example.org">HL maintainers</maintainer>
+  <license>GPLv3</license>
+  <author>bzhouai</author>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>eigen</depend>
+</package>

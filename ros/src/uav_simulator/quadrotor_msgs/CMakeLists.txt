@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.10)
+project(quadrotor_msgs)
+find_package(catkin REQUIRED COMPONENTS geometry_msgs nav_msgs std_msgs message_generation)
+file(GLOB messages RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/msg" "msg/*.msg")
+add_message_files(FILES ${messages})
+generate_messages(DEPENDENCIES geometry_msgs nav_msgs std_msgs)
+catkin_package(CATKIN_DEPENDS message_runtime geometry_msgs nav_msgs std_msgs)

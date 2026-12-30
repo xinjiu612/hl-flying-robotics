@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>mockamap</name>
+  <version>2.0.0</version>
+  <description>mockamap for the standalone HL / EGO interactive simulator</description>
+  <maintainer email="maintainer@example.org">HL maintainers</maintainer>
+  <license>GPLv3</license>
+  <author>William.Wu</author>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>eigen</depend>
+</package>

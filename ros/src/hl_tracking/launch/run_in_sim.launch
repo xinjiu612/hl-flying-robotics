@@ -1,0 +1,75 @@
+<launch>
+  <arg name="policy" default="tracking_perf"/>
+  <arg name="target_mode" default="agile_evader" doc="agile_evader | interactive | slalom | cover_turn | wall_escape | undulation | curved_walk"/>
+  <arg name="target_speed" default="3.0"/>
+  <arg name="map_type" default="auto" doc="auto | forest | pillars | walls | perlin"/>
+  <arg name="density" default="1.0"/>
+  <arg name="map_seed" default="42"/>
+  <arg name="rviz" default="true"/>
+  <arg name="map_size" default="[40,40,8]"/>
+  <arg name="start_pos" value="$(eval '[0,0,2]' if arg('target_mode') in ['interactive','agile_evader'] else '[0,-12,2]')"/>
+  <node pkg="hl_sim_env" type="hl_sim_world" name="hl_sim_world" output="screen" required="true">
+    <param name="tracking_family" value="$(arg target_mode)"/>
+    <env name="OMP_WAIT_POLICY" value="PASSIVE"/>
+    <param name="map_type" value="$(arg map_type)"/>
+    <param name="density" type="double" value="$(arg density)"/>
+    <param name="seed" type="int" value="$(arg map_seed)"/>
+    <param name="sensing_radius" type="double" value="7.0"/>
+    <rosparam param="map_size" subst_value="true">$(arg map_size)</rosparam>
+    <rosparam param="start_pos" subst_value="true">$(arg start_pos)</rosparam>
+  </node>
+
+  <node pkg="so3_quadrotor_simulator" type="quadrotor_simulator_so3" name="quadrotor_simulator_so3" required="true">
+    <param name="rate/simulation" value="500.0"/>
+    <param name="rate/odom" value="200.0"/>
+    <param name="simulator/init_state_x" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[0])"/>
+    <param name="simulator/init_state_y" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[1])"/>
+    <param name="simulator/init_state_z" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[2])"/>
+    <remap from="~odom" to="/odom_world"/>
+    <remap from="~cmd" to="/so3_cmd"/>
+    <remap from="~force_disturbance" to="/force_disturbance"/>
+    <remap from="~moment_disturbance" to="/moment_disturbance"/>
+  </node>
+
+  <node pkg="nodelet" type="nodelet" args="standalone so3_control/SO3ControlNodelet" name="so3_control" required="true" output="screen">
+    <param name="so3_control/init_state_x" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[0])"/>
+    <param name="so3_control/init_state_y" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[1])"/>
+    <param name="so3_control/init_state_z" type="double" value="$(eval arg('start_pos').strip('[]').split(',')[2])"/>
+    <remap from="~odom" to="/odom_world"/>
+    <remap from="~position_cmd" to="/planning/pos_cmd"/>
+    <remap from="~motors" to="/motors"/>
+    <remap from="~corrections" to="/corrections"/>
+    <remap from="~so3_cmd" to="/so3_cmd"/>
+    <remap from="~imu" to="/quadrotor_simulator_so3/imu"/>
+    <rosparam file="$(find so3_control)/config/gains_hummingbird.yaml"/>
+    <rosparam file="$(find so3_control)/config/corrections_hummingbird.yaml"/>
+    <param name="mass" value="0.98"/>
+    <param name="use_external_yaw" value="false"/>
+    <param name="gains/rot/z" value="1.0"/>
+    <param name="gains/ang/z" value="0.1"/>
+  </node>
+
+  <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+    <remap from="~odom" to="/odom_world"/>
+    <param name="color/r" value="1.0"/>
+    <param name="color/g" value="0.74"/>
+    <param name="color/b" value="0.09"/>
+    <param name="robot_scale" value="2.2"/>
+    <param name="tf45" value="true"/>
+  </node>
+
+  <node pkg="hl_tracking" type="hl_tracking_sim_node" name="hl_tracking" required="true" output="screen">
+    <param name="map_type" type="str" value="$(arg map_type)"/>
+    <param name="target_mode" type="str" value="$(arg target_mode)"/>
+    <param name="seed" type="int" value="$(arg map_seed)"/>
+    <param name="target_speed" type="double" value="$(arg target_speed)"/>
+    <rosparam param="map_size" subst_value="true">$(arg map_size)</rosparam>
+  </node>
+  <node pkg="hl_tracking" type="hl_tracking_node" name="hl_tracking_planner" required="true" output="screen">
+    <rosparam param="map_size" subst_value="true">$(arg map_size)</rosparam>
+    <param name="policy" type="str" value="$(arg policy)"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="hl_rviz" args="-d $(find hl_tracking)/config/hl_tracking.rviz" output="screen">
+    <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+  </node>
+</launch>

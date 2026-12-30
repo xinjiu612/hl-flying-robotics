@@ -1,0 +1,145 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+    Help Height: 0
+    Property Tree Widget:
+      Splitter Ratio: 0.55
+    Tree Height: 600
+Toolbars:
+  toolButtonStyle: 2
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Ground (2 m)
+      Enabled: true
+      Alpha: 0.23
+      Color: 94; 127; 165
+      Cell Size: 2
+      Plane: XY
+      Plane Cell Count: 24
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz/PointCloud2
+      Name: Truth walls (ghost)
+      Enabled: true
+      Topic: /hl_exploration/truth_map
+      Alpha: 0.19
+      Color: 120; 134; 149
+      Color Transformer: FlatColor
+      Axis: Z
+      Autocompute Value Bounds:
+        Max Value: 6
+        Min Value: 0
+        Value: false
+      Position Transformer: XYZ
+      Style: Flat Squares
+      Size (m): 0.13
+      Decay Time: 0
+      Queue Size: 1
+      Selectable: false
+      Value: true
+    - Class: rviz/PointCloud2
+      Name: Observed free space
+      Enabled: true
+      Topic: /hl_exploration/discovered_free
+      Alpha: 0.18
+      Color: 40; 235; 195
+      Color Transformer: FlatColor
+      Axis: Z
+      Autocompute Value Bounds:
+        Max Value: 6
+        Min Value: 0
+        Value: false
+      Position Transformer: XYZ
+      Style: Flat Squares
+      Size (m): 0.073
+      Decay Time: 0
+      Queue Size: 1
+      Selectable: false
+      Value: true
+    - Class: rviz/PointCloud2
+      Name: Observed obstacles
+      Enabled: true
+      Topic: /hl_exploration/discovered_obstacles
+      Alpha: 0.95
+      Color: 85; 170; 255
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Value Bounds:
+        Max Value: 6
+        Min Value: 0
+        Value: false
+      Position Transformer: XYZ
+      Style: Flat Squares
+      Size (m): 0.107
+      Decay Time: 0
+      Queue Size: 1
+      Selectable: false
+      Value: true
+    - Class: rviz/Path
+      Name: Flight history
+      Enabled: true
+      Topic: /hl_exploration/path_history
+      Buffer Length: 1
+      Queue Size: 1
+      Color: 255; 177; 59
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.075
+      Pose Style: None
+      Value: true
+    - Class: rviz/Marker
+      Name: Sensor field of view
+      Enabled: true
+      Marker Topic: /hl_exploration/fov_frustum
+      Queue Size: 2
+      Value: true
+    - Class: rviz/Marker
+      Name: Quadrotor
+      Enabled: true
+      Marker Topic: /odom_visualization/robot
+      Queue Size: 2
+      Value: true
+    - Class: rviz/Marker
+      Name: Live coverage
+      Enabled: true
+      Marker Topic: /hl_exploration/hud_text
+      Queue Size: 2
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 13; 22; 34
+    Default Light: true
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+    - Class: rviz/Measure
+    - Class: rviz/SetGoal
+      Topic: /move_base_simple/goal
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 38
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 1.5
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 1.08
+      Target Frame: exploration_view
+      Yaw: 0.18
+    Saved: []
+Window Geometry:
+  Height: 920
+  Width: 1440
+  X: 0
+  Y: 0
+  Hide Left Dock: false
+  Hide Right Dock: true

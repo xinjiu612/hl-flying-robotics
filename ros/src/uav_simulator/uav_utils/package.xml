@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>uav_utils</name>
+  <version>2.0.0</version>
+  <description>uav_utils for the standalone HL / EGO interactive simulator</description>
+  <maintainer email="maintainer@example.org">HL maintainers</maintainer>
+  <license>LGPLv3</license>
+  <author>LIU Tianbo</author>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>eigen</depend>
+</package>

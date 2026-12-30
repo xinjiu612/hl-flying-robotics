@@ -1,0 +1,28 @@
+<launch>
+  <arg name="track_type" default="official" doc="official | rotated | perturbed | random"/>
+  <arg name="seed" default="42" doc="Legacy alias for track_seed"/>
+  <arg name="track_seed" default="$(arg seed)"/>
+  <arg name="track_family" default="any" doc="any | oval_sweep | slalom_loop | hairpin_circuit | figure8_3d | split_s_stack | random_polygon_3d"/>
+  <arg name="stress_seed" default="43000"/>
+  <arg name="track_yaw_deg" default="auto" doc="rotated only, auto uses seed or specify degrees in NED"/>
+  <arg name="policy" default="racing_perf" doc="racing_perf | racing_compact"/>
+  <arg name="laps" default="3"/>
+  <arg name="stress" default="false"/>
+  <arg name="realtime_scale" default="1.0"/>
+  <arg name="loop_demo" default="true"/>
+  <arg name="rviz" default="true"/>
+  <include file="$(find hl_racing)/launch/run_racing.launch">
+    <arg name="track_type" value="$(arg track_type)"/>
+    <arg name="seed" value="$(arg seed)"/>
+    <arg name="track_seed" value="$(arg track_seed)"/>
+    <arg name="track_family" value="$(arg track_family)"/>
+    <arg name="stress_seed" value="$(arg stress_seed)"/>
+    <arg name="track_yaw_deg" value="$(arg track_yaw_deg)"/>
+    <arg name="policy" value="$(arg policy)"/>
+    <arg name="laps" value="$(arg laps)"/>
+    <arg name="stress" value="$(arg stress)"/>
+    <arg name="realtime_scale" value="$(arg realtime_scale)"/>
+    <arg name="loop_demo" value="$(arg loop_demo)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+</launch>

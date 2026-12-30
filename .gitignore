@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.o
+*.log
+*.bag
+*.png
+*.gif
+build/
+devel/
+install/
+logs/
+.catkin_tools/
+.catkin_workspace

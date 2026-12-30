@@ -1,0 +1,42 @@
+<launch>
+  <arg name="track_type" default="random" doc="official | rotated | perturbed | random"/>
+  <arg name="seed" default="2" doc="Legacy alias for track_seed"/>
+  <arg name="track_seed" default="$(arg seed)"/>
+  <arg name="track_family" default="any" doc="any | oval_sweep | slalom_loop | hairpin_circuit | figure8_3d | split_s_stack | random_polygon_3d"/>
+  <arg name="stress_seed" default="43000"/>
+  <arg name="track_yaw_deg" default="auto" doc="rotated only, auto uses seed or specify degrees in NED"/>
+  <arg name="policy" default="racing_perf" doc="racing_perf | racing_compact"/>
+  <arg name="laps" default="3"/>
+  <arg name="stress" default="false"/>
+  <arg name="realtime_scale" default="1.0"/>
+  <arg name="loop_demo" default="true"/>
+  <arg name="rviz" default="true"/>
+  <node pkg="hl_racing" type="hl_racing_node" name="hl_racing" required="true" output="screen">
+    <param name="track_type" type="str" value="$(arg track_type)"/>
+    <param name="track_seed" type="int" value="$(arg track_seed)"/>
+    <param name="stress_seed" type="int" value="$(arg stress_seed)"/>
+    <param if="$(eval arg('track_type') == 'random')" name="generated" type="str"
+           command="python3 &quot;$(find hl_racing)/scripts/course.py&quot; course $(arg track_seed) $(arg track_family)"/>
+    <param name="track_yaw_deg" type="str" value="$(arg track_yaw_deg)"/>
+    <param name="policy" type="str" value="$(arg policy)"/>
+    <param name="laps" type="int" value="$(arg laps)"/>
+    <param name="stress" type="bool" value="$(arg stress)"/>
+    <param name="realtime_scale" type="double" value="$(arg realtime_scale)"/>
+    <param name="loop_demo" type="bool" value="$(arg loop_demo)"/>
+    <param name="track" value="$(find hl_racing)/config/reference.json"/>
+    <param if="$(arg stress)" name="perturbation" type="str"
+           command="python3 &quot;$(find hl_racing)/scripts/course.py&quot; stress $(arg stress_seed)"/>
+  </node>
+  <node pkg="odom_visualization" name="odom_visualization" type="odom_visualization" output="screen">
+    <remap from="~odom" to="/hl_racing/odom"/>
+    <param name="color/r" value="1.0"/>
+    <param name="color/g" value="0.74"/>
+    <param name="color/b" value="0.09"/>
+    <param name="robot_scale" value="1.6"/>
+    <param name="tf45" value="false"/>
+  </node>
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="hl_rviz" args="-d $(find hl_racing)/config/hl_racing.rviz" output="screen">
+    <env name="DISABLE_ROS1_EOL_WARNINGS" value="1"/>
+  </node>
+</launch>

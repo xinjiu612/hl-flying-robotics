@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(hl_common)
+find_package(catkin REQUIRED COMPONENTS std_msgs geometry_msgs sensor_msgs visualization_msgs roscpp message_generation)
+find_package(Eigen3 REQUIRED)
+add_message_files(FILES TrackEstimate.msg)
+add_service_files(FILES CheckGoal.srv)
+generate_messages(DEPENDENCIES geometry_msgs)
+catkin_package(INCLUDE_DIRS include CATKIN_DEPENDS message_runtime std_msgs geometry_msgs sensor_msgs visualization_msgs roscpp)
