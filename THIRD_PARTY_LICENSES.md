@@ -25,3 +25,23 @@ The original EGO map generator manifest leaves the license unspecified. The port
 The BSD manifests do not specify a clause count. The Perlin noise sources retain Ken Perlin's 2002 attribution.
 The [exploration simulator](ros/src/hl_exploration/LICENSE) includes GPL-3.0 code alongside the MIT-licensed original HL components.
 ROS, RViz, system libraries, NumPy and Matplotlib are installed separately.
+
+## Benchmark sources
+
+The [source manifest](benchmarks/third_party/sources.json) records upstream URLs, exact commits and SHA-256 digests of the packaged source trees. These are source selections with English comments, portable paths and build adjustments. Models, network weights, point clouds and compiled files are separate downloads. The original HL license does not replace upstream terms.
+
+| Source | Root license | Benchmark use |
+|---|---|---|
+| [EGO-Planner](benchmarks/third_party/ego-planner/LICENSE) | GPL-3.0 | Static LiDAR planning and simulation |
+| [YOPO](benchmarks/third_party/YOPO/LICENSE) | MIT | Depth inference |
+| [Elastic-Tracker](benchmarks/third_party/Elastic-Tracker/LICENSE) | GPL-3.0 | Tracking optimizer |
+| [Fast-Racing](benchmarks/third_party/Fast-Racing/LICENSE) | GPL-3.0 | Racing trajectory optimization |
+| [QuadRace / MonoRace](benchmarks/third_party/optimal_quad_control_RL/LICENSE) | MIT | Racing dynamics, reference policy exports and training recipe |
+| [FUEL](benchmarks/third_party/FUEL/LICENSE) | GPL-3.0 | Exploration planner and ROS simulator |
+| [EPIC](benchmarks/third_party/EPIC/LICENSE) | GPL-3.0 | Exploration planner and MARSIM |
+| [GCOPTER](benchmarks/third_party/gcopter/LICENSE) | MIT | Trajectory optimization |
+
+DecompROS retains BSD 3-Clause notices in [Elastic-Tracker](benchmarks/third_party/Elastic-Tracker/src/planning/DecompROS/LICENSE) and [Fast-Racing](benchmarks/third_party/Fast-Racing/src/sfc/DecompROS/LICENSE).
+Nested components include ikd-Tree, GLM, GLEW and Boost.Odeint. See their individual source notices.
+
+**Redistribution review is required for LKH.** FUEL and EPIC include the LKH solver under separate academic, noncommercial terms. No permission for broader redistribution is recorded. Review the solver and nested component terms before publishing or distributing this collection. Check the upstream terms for separately downloaded weights and maps as well.

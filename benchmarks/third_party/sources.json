@@ -1,0 +1,50 @@
+{
+  "ego_planner": {
+    "directory": "ego-planner",
+    "url": "https://github.com/ZJU-FAST-Lab/ego-planner",
+    "revision": "bfda51284c8c1b476043255a8145ef925a3778a5",
+    "source_sha256": "51dc6d2a40d66ed99a86d661e0bcfbea84c7ef7f704ffc2fb2bff817e4ab19aa"
+  },
+  "yopo": {
+    "directory": "YOPO",
+    "url": "https://github.com/TJU-Aerial-Robotics/YOPO",
+    "revision": "bd8a7f91953cfef9f1aa9a48d7ff0ab7bceee132",
+    "source_sha256": "e7f525a419d460dca3b8bd411aff7ee9499550077a3f3b45e571ab3ff0db9d76"
+  },
+  "elastic_tracker": {
+    "directory": "Elastic-Tracker",
+    "url": "https://github.com/ZJU-FAST-Lab/Elastic-Tracker",
+    "revision": "0a302a2a9cc8b733e74941fdd4af3fb449447bea",
+    "source_sha256": "0f6e427d0b4f5822c3fa2d3b56980ea2edd59c5e4e620143d472f04205fbd979"
+  },
+  "fast_racing": {
+    "directory": "Fast-Racing",
+    "url": "https://github.com/ZJU-FAST-Lab/Fast-Racing",
+    "revision": "a1d086ccb6deb2993d71a5afda13fffa66567363",
+    "source_sha256": "73b64eb5c4823b27c208dcb99a2f67f5392815bf6ba84bd50dc622c399f5ba17"
+  },
+  "monorace": {
+    "directory": "optimal_quad_control_RL",
+    "url": "https://github.com/tudelft/optimal_quad_control_RL",
+    "revision": "6e324cde61a89e4de14ede6ffc75566e4365fde2",
+    "source_sha256": "f9ac3a7f9e194e30d1c839f1d6ffebeb7e6a77711c4b370ebe206046d40d8eba"
+  },
+  "fuel": {
+    "directory": "FUEL",
+    "url": "https://github.com/HKUST-Aerial-Robotics/FUEL",
+    "revision": "662dd23c7b52b258d3c4a0155ff6632118e8984f",
+    "source_sha256": "0a13db854a7b91caedff3affc4b463cddca077cf059114118042f42436737e25"
+  },
+  "epic": {
+    "directory": "EPIC",
+    "url": "https://github.com/Robotics-STAR-Lab/EPIC",
+    "revision": "d73c3150e57d669ac21bcad5c859f52c2827c9ba",
+    "source_sha256": "9f7e93d590d719b1cb34464dd3bffb7fc974977f6e687d39437bad6fb7cee240"
+  },
+  "gcopter": {
+    "directory": "gcopter",
+    "url": "https://github.com/ZJU-FAST-Lab/GCOPTER",
+    "revision": "e0444f6d47b84f972ced91746b05feb36ce1fd4f",
+    "source_sha256": "36fa7696e4d6dae2b364f85d86f28b461ea63636fda01dc9f16601e5b9b7c272"
+  }
+}

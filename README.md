@@ -1,20 +1,19 @@
-# Surpassing All Traditional Flying Robotics Tasks with Heuristic Learning
+# Surpassing Traditional Flying Robotics Tasks with Heuristic Learning
 
 Sixteen frozen C++17 policies fly four simulated tasks using onboard observations.
-Run them in a native Python simulator or a standalone ROS1 workspace with RViz.
+Fly them in [Python](python/) or [ROS1](ros/), run [public benchmarks](benchmarks/), or [evolve a controller from hover](hl_agent/).
 
 | Task and policy | Blind success | Collision rate | p95 latency | Source bytes |
 |---|---:|---:|---:|---:|
-| Dynamic avoidance · LiDAR Compact | 58/64 | 4.7% | 171 µs | 3,987 |
-| Dynamic avoidance · Depth Compact | 57/64 | 1.6% | 122 µs | 3,678 |
+| Dynamic avoidance · LiDAR Compact | 62/64 (96.9%) | 1.6% | 465 µs | 3,744 |
+| Dynamic avoidance · Depth Compact | 52/64 (81.2%) | — | — | 4,079 |
 | Agile tracking · Perf | 173/270 | 0.4% | 122 µs | 5,263 |
 | Random racing · Perf | 44/48 | 8.3% | 0.72 µs | 11,537 |
 | Exploration · LiDAR Perf | 40/50 | 2.0% | 230 µs | 15,261 |
 
 Blind runs score arrival, tracking quality, three laps, or 95% safe coverage.
 Latency measures policy calls. Source size counts one header.
-Scheme A averaged 2.54 m/s³ RMS jerk with LiDAR and 3.13 m/s³ with depth on cylinders.
-On spheres they reached 47/48 and 44/48 goals, respectively.
+LiDAR recorded zero mover contacts on the 64 dynamic cylinder cases.
 
 Multi-scale LiDAR flew six zero-shot EPIC trials without contact. Perf and Compact
 reached 95% in 15.75 and 15.87 s in Factory. At 180 s they covered 33.74% and
@@ -27,6 +26,8 @@ separate 50-layout blind evaluation.
 .
 ├── python/          Native simulator and interactive 3D plots
 ├── ros/             Standalone catkin workspace and RViz scenes
+├── benchmarks/      Public suites, baselines and PPO study
+├── hl_agent/        Eight starter kits for coding agents
 └── policies.sha256  Both copies of each frozen policy
 ```
 
@@ -45,6 +46,7 @@ Run one demo at a time. Drag the 3D view to rotate it.
 
 ```bash
 python python/run_avoidance.py --policy dynamic_lidar --map pillars --seed 42 --speed 4 --movers 8 --mover-speed 2.5
+python python/run_avoidance.py --policy dynamic_depth_compact --map open --seed 42 --speed 4 --movers 8 --mover-speed 2.5
 python python/run_tracking.py --policy perf --map pillars --seed 7 --target-speed 3
 python python/run_racing.py --policy perf --track official --seed 43010
 python python/run_exploration.py --policy lidar_perf --map cave --seed 104000 --max-time 180
@@ -76,12 +78,25 @@ Launch one task at a time. Use **2D Nav Goal** in RViz to steer avoidance.
 
 ```bash
 roslaunch hl_planner run_in_sim_dynamic.launch policy:=dynamic_lidar_compact map_type:=forest seed:=42
+roslaunch hl_planner run_in_sim_dynamic.launch policy:=dynamic_depth_compact map_type:=forest seed:=42 num_dynamic:=10 dyn_speed:=1.5
 roslaunch hl_tracking run_in_sim.launch policy:=tracking_perf target_mode:=agile_evader map_type:=pillars
 roslaunch hl_racing run_racing.launch policy:=racing_perf track_type:=official laps:=3
 roslaunch hl_exploration run_exploration.launch policy:=lidar_perf map_family:=cave map_seed:=104000
 ```
 
 See [Python notes](python/README.md) and [ROS notes](ros/README.md) for variants and smoke tests.
+
+## Benchmark or evolve a policy
+
+From the repository root, run a public race or start a new coding-agent workspace.
+
+```bash
+make -C benchmarks/tasks/drone_racing -j2 eval_hl
+./hl_agent/start_evolution.sh drone_racing
+```
+
+See the [benchmark guide](benchmarks/README.md) for all five suites and the
+[evolution guide](hl_agent/README.md) for the eight prompts. Public cases differ from the blind results above.
 
 ## Policy integrity
 

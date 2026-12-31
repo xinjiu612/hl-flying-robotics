@@ -1,0 +1,1169 @@
+{
+  "suite": "dev_rot",
+  "scenarios": [
+    {
+      "id": "dev_rot_forest_std_01_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_forest_std_01",
+      "map_type": "forest",
+      "seed": 800062,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        8.17283,
+        -16.00048,
+        2.0
+      ],
+      "goal": [
+        -4.49436,
+        10.9,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 50.6
+    },
+    {
+      "id": "dev_rot_forest_std_01_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_forest_std_01",
+      "map_type": "forest",
+      "seed": 800062,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        8.17283,
+        -16.00048,
+        2.0
+      ],
+      "goal": [
+        -4.49436,
+        10.9,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 28.3
+    },
+    {
+      "id": "dev_rot_forest_std_01_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_forest_std_01",
+      "map_type": "forest",
+      "seed": 800062,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        8.17283,
+        -16.00048,
+        2.0
+      ],
+      "goal": [
+        -4.49436,
+        10.9,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 20.87
+    },
+    {
+      "id": "dev_rot_forest_dense_02_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_forest_dense_02",
+      "map_type": "forest",
+      "seed": 800063,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -6.10675,
+        12.61695,
+        2.0
+      ],
+      "goal": [
+        10.46658,
+        -12.90166,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 51.64
+    },
+    {
+      "id": "dev_rot_forest_dense_02_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_forest_dense_02",
+      "map_type": "forest",
+      "seed": 800063,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -6.10675,
+        12.61695,
+        2.0
+      ],
+      "goal": [
+        10.46658,
+        -12.90166,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 28.82
+    },
+    {
+      "id": "dev_rot_forest_dense_02_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_forest_dense_02",
+      "map_type": "forest",
+      "seed": 800063,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -6.10675,
+        12.61695,
+        2.0
+      ],
+      "goal": [
+        10.46658,
+        -12.90166,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 21.21
+    },
+    {
+      "id": "dev_rot_pillars_dense_01_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_pillars_dense_01",
+      "map_type": "pillars",
+      "seed": 800064,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        5.68186,
+        -15.70356,
+        2.0
+      ],
+      "goal": [
+        -7.03738,
+        10.96565,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 50.32
+    },
+    {
+      "id": "dev_rot_pillars_dense_01_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_pillars_dense_01",
+      "map_type": "pillars",
+      "seed": 800064,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        5.68186,
+        -15.70356,
+        2.0
+      ],
+      "goal": [
+        -7.03738,
+        10.96565,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 28.16
+    },
+    {
+      "id": "dev_rot_pillars_dense_01_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_pillars_dense_01",
+      "map_type": "pillars",
+      "seed": 800064,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        5.68186,
+        -15.70356,
+        2.0
+      ],
+      "goal": [
+        -7.03738,
+        10.96565,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 20.77
+    },
+    {
+      "id": "dev_rot_pillars_std_02_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_pillars_std_02",
+      "map_type": "pillars",
+      "seed": 800065,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        6.71578,
+        9.45725,
+        2.0
+      ],
+      "goal": [
+        -7.55478,
+        -14.26608,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 47.53
+    },
+    {
+      "id": "dev_rot_pillars_std_02_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_pillars_std_02",
+      "map_type": "pillars",
+      "seed": 800065,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        6.71578,
+        9.45725,
+        2.0
+      ],
+      "goal": [
+        -7.55478,
+        -14.26608,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 26.76
+    },
+    {
+      "id": "dev_rot_pillars_std_02_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_pillars_std_02",
+      "map_type": "pillars",
+      "seed": 800065,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        6.71578,
+        9.45725,
+        2.0
+      ],
+      "goal": [
+        -7.55478,
+        -14.26608,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 19.84
+    },
+    {
+      "id": "dev_rot_walls_std_01_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_walls_std_01",
+      "map_type": "walls",
+      "seed": 800066,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        -13.67927,
+        -5.24609,
+        2.0
+      ],
+      "goal": [
+        12.83005,
+        4.3925,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 48.31
+    },
+    {
+      "id": "dev_rot_walls_std_01_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_walls_std_01",
+      "map_type": "walls",
+      "seed": 800066,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        -13.67927,
+        -5.24609,
+        2.0
+      ],
+      "goal": [
+        12.83005,
+        4.3925,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 27.16
+    },
+    {
+      "id": "dev_rot_walls_std_01_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_walls_std_01",
+      "map_type": "walls",
+      "seed": 800066,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        -13.67927,
+        -5.24609,
+        2.0
+      ],
+      "goal": [
+        12.83005,
+        4.3925,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 20.1
+    },
+    {
+      "id": "dev_rot_walls_dense_02_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_walls_dense_02",
+      "map_type": "walls",
+      "seed": 800067,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        11.66767,
+        12.23771,
+        2.0
+      ],
+      "goal": [
+        -8.85131,
+        -8.80563,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 50.09
+    },
+    {
+      "id": "dev_rot_walls_dense_02_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_walls_dense_02",
+      "map_type": "walls",
+      "seed": 800067,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        11.66767,
+        12.23771,
+        2.0
+      ],
+      "goal": [
+        -8.85131,
+        -8.80563,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 28.04
+    },
+    {
+      "id": "dev_rot_walls_dense_02_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_walls_dense_02",
+      "map_type": "walls",
+      "seed": 800067,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        11.66767,
+        12.23771,
+        2.0
+      ],
+      "goal": [
+        -8.85131,
+        -8.80563,
+        2.0
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 20.7
+    },
+    {
+      "id": "dev_rot_perlin_dense_01_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_perlin_dense_01",
+      "map_type": "perlin",
+      "seed": 800068,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -4.84471,
+        -12.77058,
+        3.45897
+      ],
+      "goal": [
+        0.53873,
+        18.58247,
+        5.8723
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 53.85
+    },
+    {
+      "id": "dev_rot_perlin_dense_01_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_perlin_dense_01",
+      "map_type": "perlin",
+      "seed": 800068,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -4.84471,
+        -12.77058,
+        3.45897
+      ],
+      "goal": [
+        0.53873,
+        18.58247,
+        5.8723
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 29.93
+    },
+    {
+      "id": "dev_rot_perlin_dense_01_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_perlin_dense_01",
+      "map_type": "perlin",
+      "seed": 800068,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -4.84471,
+        -12.77058,
+        3.45897
+      ],
+      "goal": [
+        0.53873,
+        18.58247,
+        5.8723
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 21.95
+    },
+    {
+      "id": "dev_rot_perlin_std_02_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_perlin_std_02",
+      "map_type": "perlin",
+      "seed": 800069,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        10.41854,
+        12.70118,
+        5.52576
+      ],
+      "goal": [
+        -6.70252,
+        -12.65233,
+        3.14112
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 52.03
+    },
+    {
+      "id": "dev_rot_perlin_std_02_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_perlin_std_02",
+      "map_type": "perlin",
+      "seed": 800069,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        10.41854,
+        12.70118,
+        5.52576
+      ],
+      "goal": [
+        -6.70252,
+        -12.65233,
+        3.14112
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 29.01
+    },
+    {
+      "id": "dev_rot_perlin_std_02_speed6",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_perlin_std_02",
+      "map_type": "perlin",
+      "seed": 800069,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        10.41854,
+        12.70118,
+        5.52576
+      ],
+      "goal": [
+        -6.70252,
+        -12.65233,
+        3.14112
+      ],
+      "depth_fps": 50,
+      "speed_tier": "speed6",
+      "v_max": 6.0,
+      "a_max": 6.0,
+      "sensing_radius": 8.0,
+      "max_time_s": 21.34
+    },
+    {
+      "id": "dev_rot_maze_2d_std_01_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_2d_std_01",
+      "map_type": "maze",
+      "seed": 800070,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        -5.21618,
+        -12.15532,
+        2.0
+      ],
+      "goal": [
+        3.94172,
+        13.41159,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": false,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_2d_std_01_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_2d_std_01",
+      "map_type": "maze",
+      "seed": 800070,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        -5.21618,
+        -12.15532,
+        2.0
+      ],
+      "goal": [
+        3.94172,
+        13.41159,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": false,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_2d_dense_02_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_2d_dense_02",
+      "map_type": "maze",
+      "seed": 800071,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        8.07841,
+        -11.36603,
+        2.0
+      ],
+      "goal": [
+        -13.36257,
+        7.37484,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": false,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_2d_dense_02_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_2d_dense_02",
+      "map_type": "maze",
+      "seed": 800071,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        8.07841,
+        -11.36603,
+        2.0
+      ],
+      "goal": [
+        -13.36257,
+        7.37484,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": false,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_2d_std_03_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_2d_std_03",
+      "map_type": "maze",
+      "seed": 800072,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        3.72327,
+        15.44126,
+        2.0
+      ],
+      "goal": [
+        -6.79194,
+        -12.38687,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": false,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_2d_std_03_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_2d_std_03",
+      "map_type": "maze",
+      "seed": 800072,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        3.72327,
+        15.44126,
+        2.0
+      ],
+      "goal": [
+        -6.79194,
+        -12.38687,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": false,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_3d_dense_01_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_3d_dense_01",
+      "map_type": "maze",
+      "seed": 800073,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -0.2015,
+        -13.41523,
+        2.0
+      ],
+      "goal": [
+        -4.17379,
+        17.65923,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": true,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_3d_dense_01_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_3d_dense_01",
+      "map_type": "maze",
+      "seed": 800073,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        -0.2015,
+        -13.41523,
+        2.0
+      ],
+      "goal": [
+        -4.17379,
+        17.65923,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": true,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_3d_std_02_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_3d_std_02",
+      "map_type": "maze",
+      "seed": 800074,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        9.81931,
+        -4.403,
+        2.0
+      ],
+      "goal": [
+        -14.31761,
+        9.5755,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": true,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_3d_std_02_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_3d_std_02",
+      "map_type": "maze",
+      "seed": 800074,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.0,
+      "density_tier": "standard",
+      "robot_radius": 0.25,
+      "start": [
+        9.81931,
+        -4.403,
+        2.0
+      ],
+      "goal": [
+        -14.31761,
+        9.5755,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": true,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_3d_dense_03_speed2",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_3d_dense_03",
+      "map_type": "maze",
+      "seed": 800075,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        5.18129,
+        16.91891,
+        2.0
+      ],
+      "goal": [
+        -2.30355,
+        -11.31618,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": true,
+      "speed_tier": "speed2",
+      "v_max": 2.0,
+      "a_max": 3.0,
+      "sensing_radius": 5.5,
+      "max_time_s": 55.0
+    },
+    {
+      "id": "dev_rot_maze_3d_dense_03_speed4",
+      "split": "dev_rot",
+      "base_map_id": "dev_rot_maze_3d_dense_03",
+      "map_type": "maze",
+      "seed": 800075,
+      "map_size": [
+        60,
+        60,
+        15
+      ],
+      "resolution": 0.1,
+      "density": 1.35,
+      "density_tier": "dense",
+      "robot_radius": 0.25,
+      "start": [
+        5.18129,
+        16.91891,
+        2.0
+      ],
+      "goal": [
+        -2.30355,
+        -11.31618,
+        2.0
+      ],
+      "depth_fps": 50,
+      "maze_3d": true,
+      "speed_tier": "speed4",
+      "v_max": 4.0,
+      "a_max": 5.0,
+      "sensing_radius": 6.5,
+      "max_time_s": 55.0
+    }
+  ]
+}

@@ -4,7 +4,10 @@
 #include "obstacle_avoidance/hl_lidar_compact.hpp"
 #include "obstacle_avoidance/hl_depth_compact.hpp"
 #include "dynamic_oa/hl_dyn_lidar_compact.hpp"
+// The compact controllers use V for different vector dimensions.
+#define V DepthVector
 #include "dynamic_oa/hl_dyn_depth_compact.hpp"
+#undef V
 
 #define LiDARPolicy PerfLiDARPolicy
 #include "dynamic_oa/hl_dyn_lidar_perf.hpp"
