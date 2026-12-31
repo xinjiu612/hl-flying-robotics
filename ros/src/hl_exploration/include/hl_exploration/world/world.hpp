@@ -11,8 +11,10 @@ using I = Eigen::Vector3i;
 struct Layer {
   int x, y, z;
   std::vector<uint8_t> bits;
-  Layer(int x, int y, int z) : x(x), y(y), z(z), bits(x * y * z) {}
-  int index(int i, int j, int k) const { return (k * y + j) * x + i; }
+  Layer(int x, int y, int z) : x(x), y(y), z(z), bits(std::uint64_t(x) * y * z) {}
+  std::uint64_t index(int i, int j, int k) const {
+    return (std::uint64_t(k) * y + j) * x + i;
+  }
   bool inside(int i, int j, int k) const {
     return unsigned(i) < unsigned(x) && unsigned(j) < unsigned(y) && unsigned(k) < unsigned(z);
   }
@@ -33,7 +35,7 @@ struct World {
       throw std::runtime_error("Invalid arena dimensions");
     layers.emplace_back(std::lround(d.x()), std::lround(d.y()), std::lround(d.z()));
   }
-  V center(int id) const {
+  V center(std::uint64_t id) const {
     const auto &g = layers.front();
     return origin() + .1 * V(id % g.x + .5, id / g.x % g.y + .5, id / g.x / g.y + .5);
   }

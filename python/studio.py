@@ -149,7 +149,7 @@ class Studio:
             if task == 1:
                 self.target.set_data_3d(*path[:, 12:15].T)
             elif f[19]:
-                movers = f[20:].reshape(-1, 4)[:int(f[19]), :2]
+                movers = f[20:20 + 4 * int(f[19])].reshape(-1, 4)[:, :2]
                 self.movers.set_verts(list(cylinders(movers, self.height)))
         elif task == 3 and sim.voxels:
             points = np.vstack(sim.voxels)

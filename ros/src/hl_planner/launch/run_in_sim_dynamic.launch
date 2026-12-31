@@ -1,7 +1,7 @@
 <launch>
   <arg name="policy" default="dynamic_lidar_compact"/>
-  <arg name="v_max" default="6.0"/>
-  <arg name="a_max" default="6.0"/>
+  <arg name="v_max" default="4.0"/>
+  <arg name="a_max" default="5.0"/>
   <arg name="goal_z" default="2.0"/>
   <arg name="goal_tolerance" default="0.5"/>
   <arg name="sensing_radius" default="7.0"/>
@@ -12,8 +12,8 @@
   <arg name="start_pos" default="[0,0,2]"/>
   <arg name="dynamic_obstacles" default="true"/>
   <arg name="dynamic_shape" default="cylinders" doc="cylinders | spheres"/>
-  <arg name="num_dynamic" default="15"/>
-  <arg name="dyn_speed" default="3.0"/>
+  <arg name="num_dynamic" default="8"/>
+  <arg name="dyn_speed" default="2.5"/>
   <arg name="rviz" default="true"/>
 
   <include file="$(find hl_planner)/launch/run_in_sim.launch" pass_all_args="true"/>

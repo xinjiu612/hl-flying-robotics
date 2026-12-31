@@ -179,8 +179,11 @@ class Probe:
               f"gate1_ENU={tuple(round(x,3) for x in center)}")
         assert status.startswith(f"finish gates={count*laps} ")
         self.wait(lambda: "finish" in self.latest["hud_text"].text, .2)
-        ribbon = self.latest["traj_ribbon"]
         seconds = float(status.split("time=")[1].split()[0])
+        # Status and the much larger ribbon arrive on independent connections.
+        self.wait(lambda: "traj_ribbon" in self.latest and
+                  len(self.latest["traj_ribbon"].points) == round(seconds*100)+1, 2)
+        ribbon = self.latest["traj_ribbon"]
         assert len(ribbon.points) == len(ribbon.colors) == round(seconds*100)+1
         assert min(p.z for p in ribbon.points) > -.2
         assert max(p.z for p in ribbon.points) > max(p.z for p in preview.points)-.4

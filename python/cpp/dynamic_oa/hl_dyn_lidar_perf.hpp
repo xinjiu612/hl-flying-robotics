@@ -1,234 +1,225 @@
 #pragma once
 #include "interface.hpp"
 #include <algorithm>
+#include <array>
 #include <cmath>
-#include <queue>
 #include <vector>
 
 namespace dynamic_oa {
+
+// A receding-horizon arc planner. Persistent state is local to one flight.
 class LiDARPolicy final : public IDynamicLiDARPolicy {
-  using V = Eigen::Vector2d;
-  using Obs = DynamicLiDARObservation;
-  struct Target {
-    V p, v;
-    int missed = 0;
-    V lo,hi;
-    double straight;
-  };
-  std::vector<Target> tracks;
-  double yaw = 0., braking = 0.;
+  using Scan = DynamicLiDARObservation;
+  using XY = Eigen::Vector2d;
+  using Vec = Eigen::Vector3d;
+  struct Track { XY center, velocity; };
 
-  // XY grid centered between launch and destination. Distances in metres.
-  static constexpr int N = 512;
-  static constexpr double R = .16;
-  struct Cell {
-    float gap = 1.5f, g = 0;
-    int seen = -1000, traffic = -1000, search = 0, parent = -1;
-  };
-  V origin;
-  std::vector<Cell> map;
-  std::vector<V> route, trail;
-  int cell(V p) const {
-    p = (p-origin)/R;
-    return std::clamp(int(p.x()+.5),10,N-11) + N*std::clamp(int(p.y()+.5),10,N-11);
-  }
-  V point(int n) const { return origin + R*V(n%N,n/N); }
-  double distance(V p) const {
-    p = (p-origin)/R;
-    int x=std::clamp(int(p.x()),1,N-2), y=std::clamp(int(p.y()),1,N-2);
-    const Cell *s = &map[x+y*N];
-    double a=std::clamp(p.x()-x,0.,1.), b=std::clamp(p.y()-y,0.,1.);
-    return (s[0].gap*(1-a)+s[1].gap*a)*(1-b) + (s[N].gap*(1-a)+s[N+1].gap*a)*b;
-  }
-  // Two recent observations of a cell are required to retain a surface.
-  void mark(V h,int step) {
-    int n=cell(h);
-    auto &c=map[n];
-    if(c.seen==step || c.gap<.055) return;
-    if(step-c.seen>4) {c.seen=step;return;}
-    c.seen=step;
-    V d=point(n)-h;
-    for(int j=-8;j<=8;++j) for(int i=-8;i<=8;++i) {
-      auto &a=map[n+i+j*N];
-      double x=d.x()+R*i,y=d.y()+R*j,l=x*x+y*y;
-      if(l<a.gap*a.gap) a.gap=std::sqrt(l);
-    }
-  }
+  Vec command;
+  XY axis, preferred, filtered;
+  double yaw, turn, length;
+  XY plan[11];
+  std::vector<Track> history;
+  std::vector<std::array<float, 200>> grid =
+      std::vector<std::array<float, 200>>(200);
 
-  // Keep the nearest return intersecting the flight slab at each bearing.
-  void observe(const Obs &o,V p) {
-    V h[180];
-    bool hit[180]={};
-    for(unsigned i=0;i<o.scan_hit_count;++i) {
-      auto &x=o.scan_hits[i];
-      if(std::abs(x.z()-o.pos.z())>.55) continue;
-      V d=x.head<2>()-p;
-      int j=(180+int(std::lround(std::atan2(d.y(),d.x())*90/M_PI)))%180;
-      if(!hit[j] || d.squaredNorm()<(h[j]-p).squaredNorm()) {
-        h[j]=x.head<2>();hit[j]=true;
-      }
-    }
-    // A first-hit arc has a known center on the far side of its chord.
-    std::vector<Target> found;
-    for(int i=0;i<180;++i) {
-      int j=(i+1)%180,k=(i+2)%180;
-      if(!hit[i]||!hit[j]||!hit[k]) continue;
-      V d=h[k]-h[i];
-      double q=d.squaredNorm();
-      if(q<1e-10||q>=.64) continue;
-      V c=h[i]+.5*d+V(d.y(),-d.x())*std::sqrt(.16/q-.25);
-      if(std::abs((c-h[j]).squaredNorm()-.16)>1e-6) continue;
-      bool duplicate=false;
-      for(auto &t:found) if((c-t.p).squaredNorm()<1e-6) duplicate=true;
-      if(duplicate) continue;
-      V v=V::Zero();
-      double best=.1;
-      Target *match=nullptr;
-      for(auto &t:tracks) {
-        double error=(t.p-c).norm();
-        if(t.missed>=0&&error<best) {best=error;match=&t;}
-      }
-      // Keep both extremes of the observed patrol. On the return leg the
-      // cylinder must revisit the far extreme before it can turn again.
-      V lo=c,hi=c;
-      if(match) {
-        v=match->missed?match->v:50*(c-match->p);
-        match->missed=-1;
-        lo=match->lo;hi=match->hi;
-        if((c-hi).squaredNorm()>(lo-hi).squaredNorm())lo=c;
-        if((c-lo).squaredNorm()>(lo-hi).squaredNorm())hi=c;
-      }
-      double straight=std::max(0.,std::max((lo-c).dot(v),(hi-c).dot(v))/(v.squaredNorm()+1e-6)-.025);
-      found.push_back({c,v,0,lo,hi,straight});
-    }
-    for(auto t:tracks) if(t.missed>=0&&++t.missed<14) {
-      t.p+=.02*t.v; t.straight=0;
-      found.push_back(t);
-    }
-    tracks.swap(found);
-    for(int i=0;i<180;i++) if(hit[i]) {
-      bool moving=false;
-      for(auto &t:tracks) if((h[i]-t.p).squaredNorm()<.19) {moving=true;break;}
-      if(!moving) mark(h[i],o.step);
-    }
-    for(auto &t:tracks) {
-      int n=cell(t.p);
-      for(int j=-9;j<=9;j++)for(int i=-9;i<=9;i++)
-        if(i*i+j*j<=std::min(81.,30.*braking))map[n+i+j*N].traffic=o.step;
-    }
-  }
-
-  // Weighted A* on the observed terrain, with finite memory of traffic lanes.
-  void plan(V p,V goal,int step) {
-    int source=cell(p), dest=cell(goal), tag=step+1;
-    struct Node {
-      double f,g;
-      int n;
-      bool operator<(const Node &b)const{return f>b.f;}
-    };
-    std::priority_queue<Node> heap;
-    auto estimate=[&](int n){
-      V d=(point(n)-goal).cwiseAbs();
-      return (d.maxCoeff()+.414*d.minCoeff())/R;
-    };
-    map[source].g=0;map[source].search=tag;
-    heap.push({estimate(source),0,source});
-    int stop=source;
-    double best=1e12;
-    for(int it=0;it<10000&&!heap.empty();++it) {
-      auto a=heap.top();heap.pop();
-      int n=a.n;
-      if(a.g>map[n].g+.0001||map[n].search==-tag)continue;
-      map[n].search=-tag;
-      double d=estimate(n);
-      if(d+.18*a.g<best){best=d+.18*a.g;stop=n;}
-      if(n==dest){stop=n;break;}
-      if(n%N<2||n%N>=N-2||n/N<2||n/N>=N-2)continue;
-      for(int j=-1;j<=1;++j)for(int i=-1;i<=1;++i) {
-        int m=n+i+j*N;
-        auto &c=map[m];
-        if(c.search==-tag||c.gap<.37)continue;
-        double risk=3.8*std::max(0.,1.-c.gap)+1.18*braking*std::max(0.,1.-(step-c.traffic)/(120.*braking));
-        double g=a.g+(i&&j?1.414:1.)*(1+risk);
-        if(c.search==tag && c.g<=g)continue;
-        c.search=tag;c.parent=n;c.g=g;
-        heap.push({g+1.16*estimate(m),g,m});
-      }
-    }
-    route.clear();
-    for(int n=stop;n!=source;n=map[n].parent)route.push_back(point(n));
-    std::reverse(route.begin(),route.end());
-  }
-
-  static double penalty(double x){
-    return std::max(0.,.84-x)+8*std::max(0.,.5-x)+45*std::max(0.,.35-x);
-  }
-public:
-  std::string name()const override{return "dyn_lidar";}
-  void reset(const Obs &o) override {
-    V d=(o.quat*Eigen::Vector3d::UnitX()).head<2>();
-    yaw=std::atan2(d.y(),d.x());
-    braking=o.v_max*o.v_max/(2*o.a_max);
-    tracks.clear();trail.clear();route.clear();
-    origin=.5*(o.pos+o.goal).head<2>()-V::Constant(N*.5*R);
-    map.assign(N*N,Cell());
-  }
-
-  ControlSetpoint compute(const Obs &o) override {
-    V p=o.pos.head<2>(),v=o.vel.head<2>(),goal=o.goal.head<2>(),g=goal-p;
-    observe(o,p);
-    if(o.step%8==0)plan(p,goal,o.step);
-    if(o.step%15==0)trail.push_back(p);
-    V aim=g;
-    for(auto x:route) {
-      aim=x-p;
-      if(aim.norm()>4.8)break;
-    }
-    if(aim.norm()<1.)aim=g;
-    double az=std::clamp(4*(o.goal.z()-o.pos.z())-3*o.vel.z(),-2.,2.);
-    double A=.91*o.a_max,S=std::min(5.6,o.v_max);
-    double best=-1e9;
-    V cmd=V::Zero();
-    // Acceleration-limited transition to a candidate velocity, with attitude lag.
-    const double heading=std::atan2(aim.y(),aim.x());
-    for(int j=0;j<=192;++j) {
-      double b=heading+j*M_PI/24;
-      V u=S*(1-j/48*.25)*V(std::cos(b),std::sin(b));
-      V a=u-v;
-      double t=std::max(a.norm()/A,.22);
-      a/=t;
-      double risk=0,sum=0;
-      V z=V::Zero();
-      for(int k=1;k<=14;k++) {
-        double s=k*.08,dt=s-.063,w=std::min(dt,t);
-        z=s*v+a*w*(dt-w*.5);
-        double gap=distance(p+z)-.09;
-        for(auto &x:tracks) {
-          V d=p+z-x.p;
-          double h=d.dot(x.v)/(x.v.squaredNorm()+1e-8);
-          // Closest plausible point after an unknown reversal, plus nominal forecast.
-          double r=(d-std::clamp(h,2*std::min(s,x.straight)-s,s)*x.v).norm()+.25*s;
-          gap=std::min(gap,std::min(r,(d-s*x.v).norm())-.66);
+  // Compare separated azimuth samples near the horizon. A chord has two
+  // possible centers. Counterclockwise scan order selects the far one.
+  // Reject if the middle return misses the 40 cm circle by over 7 mm.
+  std::vector<Track> track(const Scan &o) {
+    std::vector<Track> visible;
+    XY first(90, 90), middle = first;
+    for (unsigned j = 0; j < o.scan_hit_count; ++j) {
+      Vec hit = o.scan_hits[j];
+      if (std::abs(hit.z() - o.pos.z()) > .04) continue;
+      XY p = hit.head<2>(), chord = p - first;
+      if ((p - middle).norm() <= .09) continue;
+      double d2 = chord.squaredNorm();
+      if (d2 > .029 && d2 < .63) {
+        XY center = .5 * (p + first) +
+                    std::sqrt(.16 / d2 - .25) * XY(chord.y(), -chord.x());
+        if (std::abs((center - middle).norm() - .4) < .007 &&
+            (visible.empty() || (center - visible.back().center).norm() > .15)) {
+          XY velocity = XY::Zero();
+          for (const auto &old : history)
+            if ((center - old.center).norm() < .10)
+              velocity = 33 * (center - old.center) + .34 * old.velocity;
+          visible.push_back({center, velocity});
         }
-        double cost=penalty(gap)/(.3+s);
-        risk=std::max(cost,risk);sum+=cost;
       }
-      // Reserve space to stop on terrain after a short commitment.
-      V end=v+a*std::min(.63,t);
-      double brake=end.norm()/A;
-      V stop=p+.7*v+a*std::min(.63,t)*(.63-.5*std::min(.63,t))+.5*brake*end;
-      risk=std::max(risk,.72*penalty(distance(stop)-.09));
-      double score=-.22*((g+.85*g.normalized())-z).norm()
-                   -.78*(aim+.85*aim.normalized()-z).norm()
-                   -1.8*risk-.075*sum-.06*(a-o.acc.head<2>()).norm();
-      for(V x:trail)score-=(.26+.12*braking)*std::min(1.,g.norm()/2)/(1+(p+z-x).squaredNorm());
-      for(auto &x:tracks)score-=1.5/(1+(p+.68*z-x.p).squaredNorm());
-      if(score>best){best=score;cmd=a;}
+      first = middle;
+      middle = p;
     }
-    Eigen::Vector3d ref=o.vel, acc(cmd.x(),cmd.y(),az);
-    if(ref.norm()>o.v_max)ref*=o.v_max/ref.norm();
-    if(acc.norm()>o.a_max)acc*=o.a_max/acc.norm();
-    return {o.pos,ref,acc,yaw};
+    history = visible;
+    for (auto &m : visible) m.center -= o.pos.head<2>();
+    return visible;
+  }
+
+  // Relative XY, six cells per meter. Keep room for the inflation stencil.
+  static int cell(double x) { return std::clamp(int(100.5 + 6 * x), 6, 193); }
+
+public:
+  std::string name() const override { return "arc"; }
+
+  void reset(const Scan &o) override {
+    axis = (o.goal - o.pos).head<2>().normalized();
+    yaw = std::atan2(axis.y(), axis.x());
+    length = (o.goal - o.pos).head<2>().norm();
+
+    // Check both launch sectors. Commit to one broad bend at takeoff.
+    double best = -1;
+    for (int i = 0; i < 32; ++i) {
+      double angle = (1.41 + .04 * (i / 2 - 7)) * (i % 2 ? 1 : -1);
+      XY dir = Eigen::Rotation2Dd(angle) * axis;
+      double score = 2.5 - 4 * std::abs(std::abs(angle) - 1.41);
+      for (unsigned j = 0; j < o.scan_hit_count; j += 2) {
+        Vec delta = o.scan_hits[j] - o.pos;
+        XY p = delta.head<2>();
+        double along = dir.dot(p);
+        if (std::abs(delta.z()) < .75 && along > 0)
+          score = std::min(score, std::abs(p.x() * dir.y() - p.y() * dir.x()) + .035 * along);
+      }
+      if (score > best) {
+        best = score;
+        turn = std::copysign(.99, angle);
+      }
+    }
+    history.clear();
+    command.setZero();
+    preferred.setZero();
+    filtered.setZero();
+    for (auto &p : plan) p.setZero();
+  }
+
+  ControlSetpoint compute(const Scan &o) override {
+    XY v = o.vel.head<2>(), goal = (o.goal - o.pos).head<2>();
+    bool fast = o.v_max > 7, low = o.v_max < 5;
+    double speed = v.norm(), cruise = o.v_max * .955;
+    double lag = fast ? .135 : .11;
+    double z = o.pos.z();
+    auto height = [&](double distance) {
+      return o.goal.z() - std::max(0., o.goal.z() - 1.5) *
+             std::clamp((distance / cruise - 1.35) * .75, 0., 1.);
+    };
+    auto movers = track(o);
+
+    // Keep all relevant returns in the grid, even unconfirmed columns.
+    // Follow the expected ascent toward the goal through the point cloud.
+    for (auto &row : grid) row.fill(0);
+    for (unsigned j = 0; j < o.scan_hit_count; ++j) {
+      Vec e = o.scan_hits[j] - o.pos;
+      int x = cell(e.x()), y = cell(e.y());
+      double predicted = height((goal - e.head<2>()).norm());
+      double blend = std::min(1., e.head<2>().norm() / cruise);
+      if (std::abs(o.scan_hits[j].z() - (z + blend * (predicted - z))) > .55 ||
+          grid[x][y] >= 100) continue;
+      for (int a = -6; a <= 6; ++a)
+        for (int b = -6; b <= 6; ++b) {
+          int q = a * a + b * b;
+          float risk = float(q < 9 ? 100 - .7 * q : q < 15 ? 16 - q : (38 - q) * .009);
+          grid[x + a][y + b] = std::max(grid[x + a][y + b], risk);
+        }
+    }
+
+    // Rotate the goal bearing by the tangent-chord angle. In the lowest
+    // speed tier, pull inward on long detours to preserve time for arrival.
+    auto reference = [&](XY q) -> XY {
+      double d = q.norm(), r = std::clamp(turn * d / length, -.967, .967);
+      if (low)
+        r *= std::clamp(1. - .3 * ((d + (q - length * axis).norm()) / length - 1.5), .3, 1.);
+      return (std::sqrt(1 - r * r) * q + r * XY(-q.y(), q.x())) * (cruise / std::max(.2, d));
+    };
+    XY h = reference(goal) / cruise, normal(-h.y(), h.x());
+
+    // At low speed, favor a visible way out of a pocket. Remember the
+    // chosen direction so neighboring free sectors do not alternate.
+    bool escape = !fast && speed < (low ? 1.75 : 2.65) && o.sim_time > 2.3;
+    XY steer = h;
+    double high = -1e8;
+    for (int i = -30; i <= 30; ++i) {
+      XY e = Eigen::Rotation2Dd(i * (escape ? .1 : .085)) * h;
+      double t = 0;
+      for (; t < 5.8; t += .22) {
+        XY p = e * t;
+        if (grid[cell(p.x())][cell(p.y())] > 1) break;
+      }
+      double score = t * (escape ? (low ? 2.3 : 3.) : 1.) + 1.7 * e.dot(h) +
+                     2.3 * e.dot(preferred) + .28 * e.dot(v) + .65 * e.dot(goal.normalized());
+      if (score > high) {
+        high = score;
+        steer = e;
+      }
+    }
+    preferred += .06 * (steer - preferred);
+    double mix = std::clamp(1.66 - speed * .36 - std::max(0., 2.5 - o.sim_time), 0., 1.) *
+                 std::clamp((goal.norm() - 1.3) / 1.2, 0., 1.);
+    if (escape)
+      mix = std::clamp((goal.norm() - (low ? 2.4 : 1.6)) * (low ? .6 : .45), 0., 1.);
+    XY offset = mix * cruise * (steer - h);
+
+    // Shift the previous two-second plan by one control tick. Evaluate it,
+    // then deterministic acceleration perturbations and new feedback paths.
+    XY acc = command.head<2>() - .0217 * speed * v;
+    for (int i = 0; i < 10; ++i) plan[i] += .1 * (plan[i + 1] - plan[i]);
+    XY winner[10];
+    double best = 1e9;
+    for (int i = 0; i < 125; ++i) {
+      double angle = 2.4 * i;
+      XY e = std::cos(angle) * h + std::sin(angle) * normal;
+      XY p = lag * v, u = v + lag * acc, a = acc, trial[10];
+      for (auto &k : trial) k.setZero();
+      double cost = 0;
+      for (int j = 0; j < 10; ++j) {
+        XY desired = plan[j];
+        if (i >= 70)
+          desired = (reference(goal - p) + offset - u) * 1.8 -
+                    normal * (2 * turn * cruise * cruise / length) + e * (.25 * (i - 70));
+        else if (i)
+          desired += e * ((i % 8) * .34 + .09) * (i < 34 ? 1 : (j < 4 ? 1 : -.7));
+        desired *= std::min(1., (o.a_max - .5) / (desired.norm() + 1e-8));
+        XY da = desired - a;
+        da *= std::min(1., 1.45 / (da.norm() + 1e-8));
+        cost += .21 * da.squaredNorm();
+        trial[j] = a + da;
+        for (int k = 0; k < 4; ++k) {
+          p += .05 * u + .00125 * a;
+          u += .05 * a;
+          a += .25 * da;
+          XY world = o.pos.head<2>() + p;
+          if (world.cwiseAbs().maxCoeff() > 29.1) cost += 100;
+          if (p.cwiseAbs().maxCoeff() < o.sensing_radius + .5)
+            cost += grid[cell(p.x())][cell(p.y())] * (1 - .065 * j);
+        }
+        // Limit extrapolation at patrol reversals and retain a soft buffer.
+        double tau = .2 * (j + 1);
+        for (const auto &m : movers) {
+          double d2 = (p - m.center - m.velocity * std::min(.82, tau)).squaredNorm();
+          cost += std::max(0., 1.5 - d2) * 22 / (1 + j * .4) + std::max(0., 5. - d2) * .65;
+        }
+        double dist = (goal - p).norm();
+        if (dist < .45 + .14 * u.norm() && (goal - p).dot(u) < .10 * u.squaredNorm()) {
+          double miss = (goal - p).dot(XY(-u.y(), u.x())) / (u.norm() + .01);
+          cost += 50 * miss * miss;
+          break;
+        }
+        cost += .068 * (reference(goal - p) + offset - u).squaredNorm() + .014 * a.squaredNorm();
+        if (cost > best) break;
+      }
+      if (cost < best) {
+        best = cost;
+        std::copy_n(trial, 10, winner);
+      }
+    }
+    std::copy_n(winner, 10, plan);
+    plan[10] = plan[9];
+
+    // Compensate drag, filter horizontal demand and slew-limit all axes.
+    // Freeze yaw at the launch bearing to avoid camera spin on fly-through.
+    XY raw = plan[0] + .0217 * speed * v;
+    filtered += (fast ? .245 : .34) * (raw - filtered);
+    Vec target(filtered.x(), filtered.y(), 2.1 * (height(goal.norm()) - z) - 2.6 * o.vel.z());
+    Vec step = target - command;
+    command += step * std::min(.115, .15 / (step.norm() + 1e-8));
+    return {o.pos, o.vel, command, yaw};
   }
 };
 } // namespace dynamic_oa

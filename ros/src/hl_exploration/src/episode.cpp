@@ -8,12 +8,7 @@
 
 // Each audited header exports the same class. Give them distinct enclosing
 // namespaces after loading their dependencies, preserving the frozen bytes.
-namespace lidar_perf {
-#include "policies/lidar_perf.hpp"
-}
-namespace lidar_compact {
-#include "policies/lidar_compact.hpp"
-}
+#include "lidar_scan.hpp"
 namespace depth_perf {
 #include "policies/depth_perf.hpp"
 }
@@ -24,8 +19,7 @@ namespace depth_compact {
 namespace sim {
 Episode::Episode(const std::string& name, const std::string& family, uint32_t seed, int rotation)
     : world(V(4,4,4)) {
-  if (name=="lidar_perf") policy=std::make_unique<lidar_perf::ExplorationPolicy>();
-  else if (name=="lidar_compact") policy=std::make_unique<lidar_compact::ExplorationPolicy>();
+  if (name=="lidar_perf" || name=="lidar_compact") policy=lidarPolicy(name);
   else if (name=="depth_perf") policy=std::make_unique<depth_perf::ExplorationPolicy>();
   else if (name=="depth_compact") policy=std::make_unique<depth_compact::ExplorationPolicy>();
   else throw std::invalid_argument("Unknown exploration policy " + name);

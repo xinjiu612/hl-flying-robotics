@@ -8,5 +8,5 @@ if __name__ == "__main__":
     cli.add_argument("--speed", type=float, default=4.0, help="Maximum speed in m/s")
     cli.add_argument("--movers", type=int, default=8, help="Dynamic policies only")
     cli.add_argument("--mover-speed", type=float, default=2.5, help="Cylinder speed in m/s")
-    cli.add_argument("--height", type=int, choices=(8, 15), help="Ceiling in metres, default 8 dynamic or 15 static")
+    cli.add_argument("--height", type=int, choices=(8, 15), help="Ceiling in metres, default 15")
     run(cli)

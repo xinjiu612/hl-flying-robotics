@@ -1,0 +1,16 @@
+<launch>
+  <arg name="policy" default="lidar_perf" doc="lidar_perf | lidar_compact"/>
+  <arg name="map" default="cave" doc="factory | garage | cave"/>
+  <arg name="odom" default="/quad_0/lidar_slam/odom"/>
+  <arg name="cloud" default="/quad0_pcl_render_node/cloud"/>
+  <arg name="trigger" default="/move_base_simple/goal"/>
+  <arg name="command" default="/planning/pos_cmd"/>
+  <node pkg="hl_exploration" type="hl_lidar_bridge" name="hl_lidar_bridge" output="screen" required="true">
+    <param name="map" value="$(arg map)"/>
+    <param name="policy" value="$(arg policy)"/>
+    <remap from="~odom" to="$(arg odom)"/>
+    <remap from="~cloud" to="$(arg cloud)"/>
+    <remap from="~trigger" to="$(arg trigger)"/>
+    <remap from="~command" to="$(arg command)"/>
+  </node>
+</launch>

@@ -15,6 +15,7 @@
   <depend>std_msgs</depend>
   <depend>std_srvs</depend>
   <depend>visualization_msgs</depend>
+  <depend>quadrotor_msgs</depend>
   <depend>hl_common</depend>
   <depend>eigen</depend>
   <exec_depend>odom_visualization</exec_depend>

@@ -31,7 +31,7 @@ std::vector<V> surface(const sim::World& w) {
   const auto& g=w.layers.front();
   std::vector<V> points;
   for (int z=0; z<g.z; ++z) for (int y=0; y<g.y; ++y) for (int x=0; x<g.x; ++x) {
-    int i=g.index(x,y,z);
+    const auto i=g.index(x,y,z);
     if (!g.bits[i] || (x+y+z)%3) continue;
     if ((x && !g.bits[i-1]) || (x+1<g.x && !g.bits[i+1]) ||
         (y && !g.bits[i-g.x]) || (y+1<g.y && !g.bits[i+g.x]) ||
@@ -114,7 +114,7 @@ class Demo {
     const auto& grid=e.world.layers[0];
     for (auto d : e.scanner->changes) {
       if (d.state==sim::Evidence::Occupied) hits.push_back(e.world.center(d.id));
-      else if ((d.id%grid.x)%4==0 && (d.id/grid.x%grid.y)%4==0 && (d.id/(grid.x*grid.y))%4==0)
+      else if ((d.id%grid.x)%4==0 && (d.id/grid.x%grid.y)%4==0 && (d.id/grid.x/grid.y)%4==0)
         free_points.push_back(e.world.center(d.id));
     }
   }

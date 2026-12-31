@@ -31,7 +31,8 @@ ExplorationRay Scanner::cast(V origin,V dir) {
   }
   double t=0;
   while (g.inside(cell.x(),cell.y(),cell.z()) && t<=70+eps) {
-    unsigned id=g.index(cell.x(),cell.y(),cell.z());
+    // The dense demo is bounded to 150 million cells by World.
+    const auto id=static_cast<std::uint32_t>(g.index(cell.x(),cell.y(),cell.z()));
     bool hit=g.bits[id]!=0;
     double end=std::min({next.x(),next.y(),next.z()});
     if ((hit || std::min(end,70.)>t) && observed[id]==Evidence::Unknown) {

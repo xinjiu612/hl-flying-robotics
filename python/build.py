@@ -17,7 +17,7 @@ def build():
     cxx = os.environ.get("CXX") or shutil.which("clang++") or shutil.which("g++")
     if not cxx:
         raise SystemExit("Install clang++ or g++ with C++17 support, then run python build.py")
-    flags = ["-O3", "-std=c++17", "-fPIC", "-pthread", "-DNDEBUG", "-DEIGEN_MPL2_ONLY",
+    flags = ["-Wall", "-Wextra", "-O3", "-std=c++17", "-fPIC", "-pthread", "-DNDEBUG", "-DEIGEN_MPL2_ONLY",
              "-DEIGEN_DONT_VECTORIZE", "-ffp-contract=off", "-I.", "-Icore",
              "-Icore/sensors", "-isystem", "eigen"]
     # Group small sources to avoid repeatedly parsing the Eigen headers.

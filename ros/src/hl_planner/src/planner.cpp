@@ -219,7 +219,12 @@ class Planner {
       ROS_WARN_THROTTLE(1,"Stale odometry, suspending commands");return;
     }
     double dist=(o.goal-p).norm();
-    if(active && dist<=std::max(.48,tolerance) && v.norm()<.65) capture=true;
+    // The dynamic benchmark ends on entry to the goal ball. Hand off to
+    // position hold before a fly-through policy accelerates away again.
+    // Only capture if a quarter-second coast still ends inside the ball.
+    const bool settling=dynamicPolicy && v.norm()<2.5 &&
+                        (p+.25*v-o.goal).norm()<=tolerance;
+    if(active && dist<=std::max(.48,tolerance) && (v.norm()<.65 || settling)) capture=true;
     if(capture && active && dist<=std::min(.2,tolerance) && v.norm()<.2) {
       active=false; reached=true; hold=o.goal;
       ROS_INFO("Goal %u reached. Holding position.",id);

@@ -181,6 +181,9 @@ class Flight:
             self.wait(lambda: len(self.moving)>20, 4, "moving markers")
             self.check_dynamic()
             if self.cylinders:
+                # Start at the same patrol phase regardless of ROS startup latency.
+                self.wait(lambda: self.moving[-1][1] >= -1.6 + 1.2*self.dyn_speed,
+                          3, "cross-traffic phase")
                 self.click((14, 7))
                 self.wait(lambda: self.speed > 1. and distance(self.pose, (0, 0, 2)) > .5,
                           8, "takeoff before retarget")

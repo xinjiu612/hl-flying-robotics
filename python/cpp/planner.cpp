@@ -4,10 +4,7 @@
 #include "obstacle_avoidance/hl_lidar_compact.hpp"
 #include "obstacle_avoidance/hl_depth_compact.hpp"
 #include "dynamic_oa/hl_dyn_lidar_compact.hpp"
-// Both audited headers call their private vector alias V (2D vs 3D).
-#define V DepthVector
 #include "dynamic_oa/hl_dyn_depth_compact.hpp"
-#undef V
 
 #define LiDARPolicy PerfLiDARPolicy
 #include "dynamic_oa/hl_dyn_lidar_perf.hpp"
@@ -84,6 +81,7 @@ struct Planner : Session {
   int mode;
   bool perf;
   bool reset=true;
+  double jerkIntegral=0;
   Planner(const Json& j): w(arena(j)),f(initial(j["start"].vec(),j["goal"].vec(),0)),
       flight(f),mode(j["policy"].num()),perf(j["perf"].num()) {
     f.v_max=j["speed"].num(); f.a_max=5;
@@ -122,8 +120,9 @@ struct Planner : Session {
   void tick() override {
     auto u=command(); validate(u); flight.control(u,f);
     for(int i=0;i<10&&!done;i++) {
-      V prev=f.pos;
+      V prev=f.pos, acc=f.acc;
       flight.step(f,.002);
+      jerkIntegral+=(f.acc-acc).squaredNorm()/.002;
       double t=(10*f.step+i+1)*.002;
       if(w->distance(prev,f.pos,.251)<=.25+1e-10) done=2;
       for(auto& m:traffic) if(m.swept(prev,f.pos,f.sim_time,t)<=.25+1e-10) done=2;
@@ -136,6 +135,7 @@ struct Planner : Session {
     vehicle(f,*w);
     frame[15]=(f.goal-f.pos).norm();
     frame[19]=traffic.size();
+    frame.back()=f.sim_time>0 ? std::sqrt(jerkIntegral/f.sim_time) : 0;
     int i=20;
     for(auto& m:traffic) {
       auto p=m.center(f.sim_time);

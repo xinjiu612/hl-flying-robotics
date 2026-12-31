@@ -5,13 +5,21 @@ Run them in a native Python simulator or a standalone ROS1 workspace with RViz.
 
 | Task and policy | Blind success | Collision rate | p95 latency | Source bytes |
 |---|---:|---:|---:|---:|
-| Dynamic avoidance · LiDAR Compact | 62/64 | 1.6% | 465 µs | 3,744 |
+| Dynamic avoidance · LiDAR Compact | 58/64 | 4.7% | 171 µs | 3,987 |
+| Dynamic avoidance · Depth Compact | 57/64 | 1.6% | 122 µs | 3,678 |
 | Agile tracking · Perf | 173/270 | 0.4% | 122 µs | 5,263 |
 | Random racing · Perf | 44/48 | 8.3% | 0.72 µs | 11,537 |
-| Exploration · LiDAR Perf | 40/50 | 0% | 104 µs | 11,541 |
+| Exploration · LiDAR Perf | 40/50 | 2.0% | 230 µs | 15,261 |
 
 Blind runs score arrival, tracking quality, three laps, or 95% safe coverage.
-Latency measures policy calls in separate calibrations. Source size counts one header.
+Latency measures policy calls. Source size counts one header.
+Scheme A averaged 2.54 m/s³ RMS jerk with LiDAR and 3.13 m/s³ with depth on cylinders.
+On spheres they reached 47/48 and 44/48 goals, respectively.
+
+Multi-scale LiDAR flew six zero-shot EPIC trials without contact. Perf and Compact
+reached 95% in 15.75 and 15.87 s in Factory. At 180 s they covered 33.74% and
+38.24% in Cave, and 39.83% and 36.54% in Garage. Each had one collision in the
+separate 50-layout blind evaluation.
 
 ## Repository layout
 

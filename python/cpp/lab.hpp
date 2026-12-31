@@ -10,7 +10,7 @@ using namespace sim;
 using Buffer = std::vector<float>;
 // Pose [xyz, quaternion xyzw, speed]. Time, clearance, policy microseconds and status follow.
 struct Session {
-  Buffer frame = Buffer(20+4*24), geometry, delta;
+  Buffer frame = Buffer(20+4*24+1), geometry, delta;
   std::string family;
   double us = 0;
   int done = 0;

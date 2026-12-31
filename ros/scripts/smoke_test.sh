@@ -147,9 +147,9 @@ exploration_cases() {
     run_case hl_exploration "$p" rooms 95 map_seed:=100000
     run_case hl_exploration "$p" cave 95 map_seed:=104000
   done
-  run_case hl_exploration lidar_perf office active map_seed:=101000
+  run_case hl_exploration lidar_perf office 95 map_seed:=101000
   run_case hl_exploration depth_perf pillar_hall active map_seed:=102000
-  run_case hl_exploration lidar_compact maze3d active map_seed:=103000
+  run_case hl_exploration lidar_compact maze3d horizon map_seed:=103000
   run_case hl_exploration depth_compact cave active map_seed:=104000
 }
 case "${1:-all}" in

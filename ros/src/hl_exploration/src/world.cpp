@@ -12,7 +12,7 @@ void World::build() {
     for (int k = 0; k < g.z; k++)
       for (int j = 0; j < g.y; j++)
         for (int i = 0; i < g.x; i++) {
-          int ix = g.index(i, j, k);
+          const auto ix = g.index(i, j, k);
           if (g.bits[ix]) {
             if (level == 0) {
               ++count;

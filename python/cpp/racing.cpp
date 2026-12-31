@@ -46,7 +46,7 @@ struct Race : Session {
     if(verdict.pass) ++p.gates;
     if(!verdict.failure && p.tick<course.steps) p.s=next;
     if(verdict.failure) p.status=2;
-    else if(p.gates==course.laps*course.gates.size()) p.status=1;
+    else if(size_t(p.gates)==course.laps*course.gates.size()) p.status=1;
     else if(p.tick>=course.steps) p.status=3;
     done=p.status;
   }

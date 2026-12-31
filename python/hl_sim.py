@@ -47,10 +47,11 @@ def scenario(cli, args):
         cfg.update(map_type=args.map, policy=EXPLORATION.index(args.policy))
     else:
         tracking = args.task == 1
-        size = 40 if tracking else 34
-        # The static benchmark allows 15 m of vertical travel during depth surveys.
-        height = 8 if tracking else args.height or (15 if args.policy.startswith("static") else 8)
-        start = 0.35 * size
+        # Dynamic policies plan a broad arc across the benchmark's 30 m leg.
+        dynamic = not tracking and args.policy.startswith("dynamic")
+        size = 40 if tracking else (60 if dynamic else 34)
+        height = 8 if tracking else (args.height or 15)
+        start = 15 if dynamic else 0.35 * size
         cfg.update(map_type=args.map, tree=str(CPP / "tree.ply"), density=0.8,
                    resolution=0.1, map_size=[size, size, height], start=[-start, 0, 1.8],
                    goal=[-10 if tracking else start, 0, 1.8])
@@ -169,7 +170,9 @@ def run(cli):
                 time.sleep(delay)
         sim.step()
     print(f"{TASKS[task]} | {args.policy} | {scene} | seed {args.seed} | "
-          f"{status(task, f, True)} | {f[8]:.2f} s | {metric(task, f)}")
+          f"{status(task, f, True)} | {f[8]:.2f} s | {metric(task, f)}"
+          + (f" | jerk RMS {f[-1]:.2f} m/s³" if task == 0 else
+             f" | jerk RMS {f[20]:.2f} m/s³" if task == 3 else ""))
     if view:
         view.finish()
     if f[11] == 2 or (task == 2 and f[11] != 1):

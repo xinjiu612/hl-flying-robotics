@@ -4,7 +4,7 @@
   <version>2.0.0</version>
   <description>uav_utils for the standalone HL / EGO interactive simulator</description>
   <maintainer email="maintainer@example.org">HL maintainers</maintainer>
-  <license>LGPLv3</license>
+  <license>LGPL-3.0</license>
   <author>LIU Tianbo</author>
   <buildtool_depend>catkin</buildtool_depend>
   <depend>eigen</depend>
